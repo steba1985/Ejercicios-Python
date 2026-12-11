@@ -308,6 +308,138 @@
       color: var(--accent);
     }
 
+    /* Associations */
+    table.assoc th:first-child,
+    table.assoc td:first-child {
+      width: 42%;
+      font-weight: 600;
+      color: var(--warn);
+    }
+
+    table.assoc td:last-child { color: var(--muted); }
+    table.assoc td:last-child strong { color: var(--accent); }
+
+    .assoc-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0.75rem 0 1rem;
+    }
+
+    .assoc-filter button {
+      font: inherit;
+      font-size: 0.8rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .assoc-filter button:hover,
+    .assoc-filter button.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--highlight);
+    }
+
+    /* Flashcards */
+    .flash-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      margin: 0.75rem 0 1rem;
+    }
+
+    .flash-toolbar button {
+      font: inherit;
+      font-size: 0.88rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .flash-toolbar button.primary {
+      background: var(--accent-dim);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .flash-toolbar .meta {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-left: auto;
+    }
+
+    .flashcard {
+      perspective: 1000px;
+      min-height: 200px;
+      margin-bottom: 1rem;
+      cursor: pointer;
+    }
+
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      min-height: 200px;
+      transition: transform 0.45s;
+      transform-style: preserve-3d;
+    }
+
+    .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+
+    .flash-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .flash-face.back {
+      transform: rotateY(180deg);
+      border-color: var(--accent-dim);
+      background: #152536;
+    }
+
+    .flash-face .label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.55rem;
+      font-weight: 700;
+    }
+
+    .flash-face .q {
+      font-size: 1.15rem;
+      font-weight: 650;
+      line-height: 1.35;
+    }
+
+    .flash-face .a {
+      font-size: 1rem;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .flash-face .hint {
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
     footer {
       margin-top: 3rem;
       padding-top: 1.25rem;
@@ -373,7 +505,9 @@
       <li><a href="#https"><span class="num">8</span> Inspección HTTPS</a></li>
       <li><a href="#apps-url"><span class="num">9</span> App Control y URL</a></li>
       <li><a href="#amenazas"><span class="num">10</span> Threat Prevention</a></li>
-      <li><a href="#prep"><span class="num">11</span> Estrategia de preparación</a></li>
+      <li><a href="#asociaciones"><span class="num">11</span> Si preguntan X → Y</a></li>
+      <li><a href="#flashcards"><span class="num">12</span> Flashcards</a></li>
+      <li><a href="#prep"><span class="num">13</span> Estrategia de preparación</a></li>
     </ul>
   </nav>
 
@@ -786,8 +920,132 @@
       </div>
     </section>
 
+    <section class="domain" id="asociaciones" data-search="asociaciones si preguntan mapa mental x y sic publish install drop reject capa https ca anti-bot ips">
+      <h2>11. Si preguntan X → busca Y <span class="tag">Asociaciones</span></h2>
+      <p class="lead">
+        Atajos mentales para el examen: cuando el enunciado menciona una idea, ancla la respuesta
+        a su pareja correcta. Filtra por dominio con los botones.
+      </p>
+
+      <div class="assoc-filter" id="assoc-filter" role="group" aria-label="Filtrar asociaciones">
+        <button type="button" class="active" data-cat="all">Todas</button>
+        <button type="button" data-cat="arq">Arquitectura</button>
+        <button type="button" data-cat="admin">Admin / sesión</button>
+        <button type="button" data-cat="policy">Política</button>
+        <button type="button" data-cat="layers">Capas</button>
+        <button type="button" data-cat="ops">Logs / ops</button>
+        <button type="button" data-cat="ida">Identidad</button>
+        <button type="button" data-cat="https">HTTPS</button>
+        <button type="button" data-cat="apps">Apps / URL</button>
+        <button type="button" data-cat="tp">Threat Prevention</button>
+      </div>
+
+      <table class="assoc" id="assoc-table">
+        <thead>
+          <tr><th>Si preguntan / aparece…</th><th>Busca en la respuesta…</th></tr>
+        </thead>
+        <tbody>
+          <tr data-cat="arq"><td>Arquitectura de 3 niveles</td><td><strong>SMS</strong> (gestión) + <strong>Gateway</strong> (enforcement) + <strong>SmartConsole</strong> (cliente)</td></tr>
+          <tr data-cat="arq"><td>Dónde se crea / edita la política</td><td><strong>Security Management Server</strong> vía SmartConsole (no “en el gateway”)</td></tr>
+          <tr data-cat="arq"><td>Quién aplica Accept/Drop al tráfico</td><td><strong>Security Gateway</strong></td></tr>
+          <tr data-cat="arq"><td>Configurar IP, rutas, HA, Gaia</td><td><strong>Gaia Portal</strong> o <strong>CLI Gaia</strong></td></tr>
+          <tr data-cat="arq"><td>SIC / trust gateway–management</td><td><strong>SIC</strong> (Secure Internal Communication), estado <em>Communicating</em> / trust establecido</td></tr>
+          <tr data-cat="arq"><td>Vista GATEWAYS &amp; SERVERS</td><td>Inventario de blades, versiones, objetos de gateway</td></tr>
+          <tr data-cat="arq"><td>Vista SECURITY POLICIES</td><td>Reglas, capas, Access Control / Threat Prevention</td></tr>
+          <tr data-cat="arq"><td>Vista LOGS &amp; EVENTS</td><td>Consultas, filtros, investigación de drops/accepts</td></tr>
+
+          <tr data-cat="admin"><td>Varios admins trabajando a la vez</td><td><strong>Sesiones</strong>, Publish, posible <em>Take/Assume session</em></td></tr>
+          <tr data-cat="admin"><td>Cambios no visibles para otros / no instalables</td><td>Falta <strong>Publish</strong></td></tr>
+          <tr data-cat="admin"><td>Permisos / quién puede editar qué</td><td><strong>Perfiles / Permission Profiles</strong> del administrador</td></tr>
+          <tr data-cat="admin"><td>Sesión abandonada / bloqueo de objeto</td><td>Cerrar sesión o <strong>tomar control</strong> de la sesión activa</td></tr>
+
+          <tr data-cat="policy"><td>Orden de las reglas</td><td><strong>Primera coincidencia gana</strong> (arriba → abajo)</td></tr>
+          <tr data-cat="policy"><td>Tráfico no matchea ninguna regla útil</td><td>Regla de <strong>cleanup / implicit cleanup</strong> (suele Drop)</td></tr>
+          <tr data-cat="policy"><td>Campos de una regla de Access Control</td><td><strong>Source, Destination, Service/App, Action, Track, Install On</strong></td></tr>
+          <tr data-cat="policy"><td>Drop vs Reject</td><td><strong>Drop</strong> = silencio; <strong>Reject</strong> = notifica al origen (RST/ICMP)</td></tr>
+          <tr data-cat="policy"><td>Ver si la política es coherente antes de instalar</td><td><strong>Verify Policy</strong></td></tr>
+          <tr data-cat="policy"><td>Empujar política a firewalls</td><td><strong>Install Policy</strong> en gateways seleccionados</td></tr>
+          <tr data-cat="policy"><td>Falló Install Policy</td><td>SIC, conectividad SMS↔GW, disco, versión, mensajes de instalación</td></tr>
+          <tr data-cat="policy"><td>Objeto host / network / service</td><td>Bloques reutilizables; revisar <strong>dónde se usa</strong> antes de borrar</td></tr>
+          <tr data-cat="policy"><td>Regla demasiado permisiva arriba</td><td>Orden incorrecto: <strong>específico primero</strong>, genérico después</td></tr>
+          <tr data-cat="policy"><td>No veo por qué se bloqueó el tráfico</td><td>Falta <strong>Track = Log</strong> o filtrar mal en Logs</td></tr>
+
+          <tr data-cat="layers"><td>Ordered Layers</td><td>Capas en <strong>secuencia</strong>; el tráfico atraviesa el orden definido</td></tr>
+          <tr data-cat="layers"><td>Inline Layer</td><td>Sub-reglas dentro de una regla padre cuando ésta coincide</td></tr>
+          <tr data-cat="layers"><td>Shared layer / capa compartida</td><td>Misma capa reutilizada en varios policy packages / equipos</td></tr>
+          <tr data-cat="layers"><td>Comportamiento “raro” tras aceptar en una capa</td><td>Revisar <strong>qué hace la siguiente capa</strong> y el modelo Accept/Drop entre capas</td></tr>
+
+          <tr data-cat="ops"><td>Investigar un incidente / drop</td><td><strong>LOGS &amp; EVENTS</strong> + filtro por IP/regla/acción/blade</td></tr>
+          <tr data-cat="ops"><td>Salud CPU / interfaces / tunnels</td><td><strong>Monitoring Blade</strong> / vista Monitor</td></tr>
+          <tr data-cat="ops"><td>Log Server lento o lleno</td><td>Retención, índice, carga, afinado del Log Server</td></tr>
+
+          <tr data-cat="ida"><td>Reglas por usuario o grupo AD (no solo IP)</td><td><strong>Identity Awareness</strong> + <strong>Access Roles</strong></td></tr>
+          <tr data-cat="ida"><td>Cómo llega la identidad al gateway</td><td><strong>Identity Collector</strong> / fuentes (AD, agente, captive portal, etc.)</td></tr>
+          <tr data-cat="ida"><td>Usuario “debería” matchear y no matchea</td><td>Validar identidad en logs IDA; fuente/rol mal configurados</td></tr>
+
+          <tr data-cat="https"><td>App Control / AV no ve el contenido web cifrado</td><td>Hace falta <strong>HTTPS Inspection</strong></td></tr>
+          <tr data-cat="https"><td>Errores de certificado en el navegador tras inspeccionar</td><td>Cliente <strong>no confía en la CA</strong> de inspección</td></tr>
+          <tr data-cat="https"><td>Apps bancarias / pinning fallan</td><td><strong>Excepciones</strong> de HTTPS Inspection</td></tr>
+          <tr data-cat="https"><td>Infraestructura de confianza TLS</td><td>CA de inspección + distribución del certificado a endpoints</td></tr>
+
+          <tr data-cat="apps"><td>Bloquear Facebook / Tor / categoría de app</td><td><strong>Application Control</strong></td></tr>
+          <tr data-cat="apps"><td>Bloquear phishing / categorías de sitios</td><td><strong>URL Filtering</strong></td></tr>
+          <tr data-cat="apps"><td>App mal identificada / falso positivo</td><td>Excepción, actualización de firmas de app, o inspección incompleta</td></tr>
+          <tr data-cat="apps"><td>Puerto 443 pero quiero controlar la app</td><td>No basta el service TCP/443 → App Control (+ HTTPS Inspection)</td></tr>
+
+          <tr data-cat="tp"><td>Malware conocido en archivos</td><td><strong>Anti-Virus</strong></td></tr>
+          <tr data-cat="tp"><td>Bot / C&amp;C / callback malicioso</td><td><strong>Anti-Bot</strong></td></tr>
+          <tr data-cat="tp"><td>Exploit / vulnerabilidad / firma de ataque</td><td><strong>IPS</strong></td></tr>
+          <tr data-cat="tp"><td>Amenaza desconocida / zero-day / sandbox</td><td><strong>SandBlast</strong> / emulación / extracción</td></tr>
+          <tr data-cat="tp"><td>Sensibilidad vs falsos positivos</td><td><strong>Threat Prevention Profile</strong> (más agresivo ↔ más FP / CPU)</td></tr>
+          <tr data-cat="tp"><td>Postura recomendada automática</td><td><strong>Autonomous Threat Prevention</strong></td></tr>
+          <tr data-cat="tp"><td>Detecciones desactualizadas</td><td>Actualizar <strong>firmas / intelligence</strong></td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout tip">
+        <strong>Cómo usar esto en el examen:</strong> subraya en el enunciado la “palabra ancla”
+        (SIC, Publish, Inline, Anti-Bot, CA…). Luego descarta opciones que hablen de otro
+        componente (p. ej. si hablan de enforcement, no elijas SMS).
+      </div>
+    </section>
+
+    <section class="domain" id="flashcards" data-search="flashcards tarjetas quiz practicar memoria">
+      <h2>12. Flashcards <span class="tag">Práctica</span></h2>
+      <p class="lead">
+        Haz clic en la tarjeta (o pulsa Espacio) para voltear. Usa Anterior / Siguiente para recorrer el mazo.
+      </p>
+
+      <div class="flash-toolbar">
+        <button type="button" class="primary" id="flash-flip">Voltear</button>
+        <button type="button" id="flash-prev">Anterior</button>
+        <button type="button" id="flash-next">Siguiente</button>
+        <button type="button" id="flash-shuffle">Barajar</button>
+        <span class="meta" id="flash-meta">1 / 1</span>
+      </div>
+
+      <div class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="Voltear flashcard">
+        <div class="flashcard-inner">
+          <div class="flash-face front">
+            <div class="label">Pregunta</div>
+            <div class="q" id="flash-q"></div>
+            <div class="hint">Clic o Espacio para ver la respuesta</div>
+          </div>
+          <div class="flash-face back">
+            <div class="label">Respuesta ancla</div>
+            <div class="a" id="flash-a"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout tip">
+        <strong>Meta de estudio:</strong> si volteas y tu respuesta mental no coincide con el ancla,
+        vuelve a la fila correspondiente en “Si preguntan X → Y” y repite la tarjeta al final del mazo.
+      </div>
+    </section>
+
     <section class="domain" id="prep" data-search="preparacion lab practica checklist estudio">
-      <h2>11. Estrategia de preparación <span class="tag">Lab</span></h2>
+      <h2>13. Estrategia de preparación <span class="tag">Lab</span></h2>
       <p class="lead">
         El examen premia criterio operativo: saber hacer y saber por qué.
       </p>
@@ -862,6 +1120,91 @@
         { rootMargin: "-20% 0px -65% 0px", threshold: 0 }
       );
       sections.forEach((s) => observer.observe(s));
+
+      /* Association category filter */
+      const assocBtns = document.querySelectorAll("#assoc-filter button");
+      const assocRows = document.querySelectorAll("#assoc-table tbody tr");
+      assocBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          assocBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const cat = btn.getAttribute("data-cat");
+          assocRows.forEach((row) => {
+            const show = cat === "all" || row.getAttribute("data-cat") === cat;
+            row.classList.toggle("hidden", !show);
+          });
+        });
+      });
+
+      /* Flashcards */
+      const deck = [
+        { q: "¿Qué tres piezas forman la arquitectura Check Point de tres niveles?", a: "Security Management Server + Security Gateway + SmartConsole." },
+        { q: "¿Dónde se definen las políticas y objetos?", a: "En el SMS (vía SmartConsole). El Gateway solo las aplica (enforcement)." },
+        { q: "Cambiaste reglas pero otro admin no las ve. ¿Qué falta?", a: "Publish de la sesión." },
+        { q: "¿En qué orden se evalúan las reglas de Access Control?", a: "De arriba hacia abajo; gana la primera coincidencia." },
+        { q: "Drop vs Reject: ¿cuál notifica al origen?", a: "Reject notifica (RST/ICMP). Drop descarta en silencio." },
+        { q: "¿Qué es una Inline Layer?", a: "Un sub-conjunto de reglas que se evalúa cuando coincide la regla padre." },
+        { q: "¿Para qué sirve Verify Policy?", a: "Comprobar coherencia de la política antes de Install Policy." },
+        { q: "Install Policy falla. ¿Qué miras primero?", a: "SIC/trust, conectividad SMS↔Gateway, espacio/versión y el log de instalación." },
+        { q: "Quieres reglas por usuario de Active Directory. ¿Qué activas?", a: "Identity Awareness + Access Roles (con fuente de identidad)." },
+        { q: "App Control no ve tráfico HTTPS. ¿Qué falta a menudo?", a: "HTTPS Inspection (y confianza en la CA de inspección)." },
+        { q: "El navegador muestra error de certificado tras habilitar inspección. ¿Causa típica?", a: "El endpoint no confía en la CA de HTTPS Inspection." },
+        { q: "¿Anti-Bot vs Anti-Virus vs IPS?", a: "Anti-Bot → C&C/bots; Anti-Virus → malware conocido; IPS → exploits/vulnerabilidades." },
+        { q: "¿Qué controla la sensibilidad de Threat Prevention?", a: "El Threat Prevention Profile (más agresivo = más detección y más FP/CPU)." },
+        { q: "¿Gaia Portal para qué?", a: "Administrar el SO Gaia: red, rutas, HA, licencias, etc. (no el rulebase de Access Control)." },
+        { q: "¿Dónde investigas un Drop inesperado?", a: "LOGS & EVENTS: filtrar por origen/destino/regla/acción/blade." },
+        { q: "¿URL Filtering vs Application Control?", a: "URLF → categorías de sitios; App Control → aplicaciones identificadas (p. ej. Facebook, Tor)." },
+        { q: "Varios admins y un objeto bloqueado. ¿Herramienta clave?", a: "Gestión de sesiones: ver sesión activa y Take/Assume si procede." },
+        { q: "¿Qué implica Autonomous Threat Prevention?", a: "Postura/perfiles recomendados automatizados para simplificar la defensa en capas." },
+        { q: "Tráfico permitido en una capa pero bloqueado igual. ¿Qué revisas?", a: "El orden/resultado de las demás Ordered Layers y el modelo Accept/Drop entre capas." },
+        { q: "SIC: ¿entre qué componentes?", a: "Trust seguro entre Management y Gateway (y componentes que se comunican internamente)." }
+      ];
+
+      let order = deck.map((_, i) => i);
+      let idx = 0;
+      const card = document.getElementById("flashcard");
+      const qEl = document.getElementById("flash-q");
+      const aEl = document.getElementById("flash-a");
+      const meta = document.getElementById("flash-meta");
+
+      function show(i) {
+        idx = (i + order.length) % order.length;
+        const item = deck[order[idx]];
+        card.classList.remove("flipped");
+        qEl.textContent = item.q;
+        aEl.textContent = item.a;
+        meta.textContent = idx + 1 + " / " + order.length;
+      }
+
+      function flip() { card.classList.toggle("flipped"); }
+
+      function shuffle() {
+        for (let i = order.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const t = order[i];
+          order[i] = order[j];
+          order[j] = t;
+        }
+        show(0);
+      }
+
+      document.getElementById("flash-flip").addEventListener("click", flip);
+      document.getElementById("flash-next").addEventListener("click", () => show(idx + 1));
+      document.getElementById("flash-prev").addEventListener("click", () => show(idx - 1));
+      document.getElementById("flash-shuffle").addEventListener("click", shuffle);
+      card.addEventListener("click", flip);
+      card.addEventListener("keydown", (e) => {
+        if (e.code === "Space" || e.code === "Enter") {
+          e.preventDefault();
+          flip();
+        } else if (e.code === "ArrowRight") {
+          show(idx + 1);
+        } else if (e.code === "ArrowLeft") {
+          show(idx - 1);
+        }
+      });
+
+      show(0);
     })();
   </script>
 </body>
