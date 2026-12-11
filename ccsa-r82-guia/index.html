@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Guía de estudio CCSA R82 (156-215.82)</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --surface: #1a2332;
+      --surface-2: #243044;
+      --text: #e8eef6;
+      --muted: #9aafc4;
+      --accent: #3db8a0;
+      --accent-dim: #2a8f7c;
+      --warn: #e8a54b;
+      --danger: #e06c75;
+      --border: #2e3f55;
+      --highlight: rgba(61, 184, 160, 0.12);
+      --radius: 10px;
+      --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+      --mono: "Cascadia Code", "Fira Code", Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 100vh;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Sidebar */
+    nav {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 1.25rem 1rem 2rem;
+    }
+
+    nav .brand {
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    nav h1 {
+      font-size: 1.05rem;
+      font-weight: 650;
+      line-height: 1.3;
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+
+    .search-wrap { margin-bottom: 1rem; }
+
+    #search {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    #search:focus {
+      outline: 2px solid var(--accent-dim);
+      border-color: var(--accent);
+    }
+
+    .toc { list-style: none; }
+
+    .toc a {
+      display: block;
+      padding: 0.4rem 0.6rem;
+      border-radius: 6px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      text-decoration: none;
+      border-left: 2px solid transparent;
+    }
+
+    .toc a:hover,
+    .toc a.active {
+      background: var(--highlight);
+      color: var(--accent);
+      border-left-color: var(--accent);
+      text-decoration: none;
+    }
+
+    .toc .num {
+      display: inline-block;
+      min-width: 1.4rem;
+      color: var(--accent-dim);
+      font-family: var(--mono);
+      font-size: 0.8rem;
+    }
+
+    /* Main */
+    main {
+      padding: 2rem clamp(1.25rem, 4vw, 3rem) 4rem;
+      max-width: 920px;
+    }
+
+    .hero {
+      margin-bottom: 2.5rem;
+      padding-bottom: 1.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--highlight);
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero h2 {
+      font-size: clamp(1.6rem, 3vw, 2.1rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero p { color: var(--muted); max-width: 62ch; }
+
+    .note {
+      margin-top: 1.25rem;
+      padding: 0.9rem 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--warn);
+      border-radius: var(--radius);
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    section.domain {
+      margin-bottom: 2.75rem;
+      scroll-margin-top: 1rem;
+    }
+
+    section.domain > h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: baseline;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    section.domain > h2 .tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--highlight);
+      padding: 0.2rem 0.5rem;
+      border-radius: 5px;
+      letter-spacing: 0.03em;
+    }
+
+    .lead {
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+      font-size: 0.98rem;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      margin: 1.4rem 0 0.55rem;
+      color: var(--text);
+    }
+
+    p { margin-bottom: 0.85rem; }
+
+    ul, ol {
+      margin: 0.4rem 0 1rem 1.25rem;
+      color: var(--text);
+    }
+
+    li { margin-bottom: 0.35rem; }
+    li::marker { color: var(--accent-dim); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.85rem;
+      margin: 1rem 0 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.1rem;
+    }
+
+    .card h4 {
+      font-size: 0.95rem;
+      margin-bottom: 0.4rem;
+      color: var(--accent);
+    }
+
+    .card p, .card li {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .card ul { margin-left: 1.1rem; margin-bottom: 0; }
+
+    .callout {
+      margin: 1rem 0;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.92rem;
+    }
+
+    .callout.tip { border-left: 3px solid var(--accent); }
+    .callout.pitfall { border-left: 3px solid var(--danger); }
+    .callout strong { color: var(--text); }
+
+    .callout.tip strong { color: var(--accent); }
+    .callout.pitfall strong { color: var(--danger); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0 1.25rem;
+      font-size: 0.9rem;
+      overflow: hidden;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.65rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-2);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:nth-child(even) td { background: rgba(26, 35, 50, 0.5); }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.85em;
+      background: var(--surface-2);
+      padding: 0.1em 0.35em;
+      border-radius: 4px;
+      color: #9cd7c8;
+    }
+
+    .checklist {
+      list-style: none;
+      margin-left: 0;
+    }
+
+    .checklist li {
+      padding: 0.45rem 0.65rem 0.45rem 2rem;
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 0.45rem;
+      font-size: 0.92rem;
+    }
+
+    .checklist li::before {
+      content: "☐";
+      position: absolute;
+      left: 0.65rem;
+      color: var(--accent);
+    }
+
+    /* Associations */
+    table.assoc th:first-child,
+    table.assoc td:first-child {
+      width: 42%;
+      font-weight: 600;
+      color: var(--warn);
+    }
+
+    table.assoc td:last-child { color: var(--muted); }
+    table.assoc td:last-child strong { color: var(--accent); }
+
+    .assoc-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0.75rem 0 1rem;
+    }
+
+    .assoc-filter button {
+      font: inherit;
+      font-size: 0.8rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .assoc-filter button:hover,
+    .assoc-filter button.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--highlight);
+    }
+
+    /* Flashcards */
+    .flash-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      margin: 0.75rem 0 1rem;
+    }
+
+    .flash-toolbar button {
+      font: inherit;
+      font-size: 0.88rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .flash-toolbar button.primary {
+      background: var(--accent-dim);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .flash-toolbar .meta {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-left: auto;
+    }
+
+    .flashcard {
+      perspective: 1000px;
+      min-height: 200px;
+      margin-bottom: 1rem;
+      cursor: pointer;
+    }
+
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      min-height: 200px;
+      transition: transform 0.45s;
+      transform-style: preserve-3d;
+    }
+
+    .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+
+    .flash-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .flash-face.back {
+      transform: rotateY(180deg);
+      border-color: var(--accent-dim);
+      background: #152536;
+    }
+
+    .flash-face .label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.55rem;
+      font-weight: 700;
+    }
+
+    .flash-face .q {
+      font-size: 1.15rem;
+      font-weight: 650;
+      line-height: 1.35;
+    }
+
+    .flash-face .a {
+      font-size: 1rem;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .flash-face .hint {
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .hidden { display: none !important; }
+
+    #no-results {
+      display: none;
+      color: var(--muted);
+      padding: 2rem 0;
+    }
+
+    @media (max-width: 860px) {
+      body { grid-template-columns: 1fr; }
+      nav {
+        position: relative;
+        height: auto;
+        max-height: none;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .toc {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.15rem;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .toc { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { grid-template-columns: 1fr; background: #fff; color: #111; }
+      nav { display: none; }
+      .card, .callout, .note, th { background: #f5f5f5 !important; color: #111 !important; }
+      a { color: #06c; }
+      code { background: #eee; color: #333; }
+    }
+  </style>
+</head>
+<body>
+  <nav aria-label="Índice de dominios">
+    <div class="brand">Check Point · CCSA</div>
+    <h1>Guía de estudio R82<br />156-215.82</h1>
+    <div class="search-wrap">
+      <label for="search" class="visually-hidden" style="position:absolute;left:-9999px">Buscar</label>
+      <input id="search" type="search" placeholder="Buscar en la guía…" autocomplete="off" />
+    </div>
+    <ul class="toc" id="toc">
+      <li><a href="#overview"><span class="num">0</span> Resumen del examen</a></li>
+      <li><a href="#arquitectura"><span class="num">1</span> Arquitectura Quantum</a></li>
+      <li><a href="#administradores"><span class="num">2</span> Administradores y acceso</a></li>
+      <li><a href="#objetos"><span class="num">3</span> Objetos y configuración</a></li>
+      <li><a href="#politicas"><span class="num">4</span> Políticas de seguridad</a></li>
+      <li><a href="#capas"><span class="num">5</span> Capas de política</a></li>
+      <li><a href="#monitoreo"><span class="num">6</span> Operaciones y monitoreo</a></li>
+      <li><a href="#identidad"><span class="num">7</span> Identity Awareness</a></li>
+      <li><a href="#https"><span class="num">8</span> Inspección HTTPS</a></li>
+      <li><a href="#apps-url"><span class="num">9</span> App Control y URL</a></li>
+      <li><a href="#amenazas"><span class="num">10</span> Threat Prevention</a></li>
+      <li><a href="#asociaciones"><span class="num">11</span> Si preguntan X → Y</a></li>
+      <li><a href="#flashcards"><span class="num">12</span> Flashcards</a></li>
+      <li><a href="#prep"><span class="num">13</span> Estrategia de preparación</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <span class="badge">Guía de temario · Español</span>
+      <h2>Check Point Certified Security Administrator — R82</h2>
+      <p>
+        Resumen práctico de los dominios del examen <strong>156-215.82</strong>:
+        arquitectura, SmartConsole, políticas, Identity Awareness, inspección HTTPS,
+        Application Control / URL Filtering y Threat Prevention. Pensada para repasar
+        rápido antes del laboratorio o del examen.
+      </p>
+      <div class="note">
+        Contenido original de estudio basado en los dominios públicos del temario CCSA R82.
+        No incluye preguntas ni respuestas de dumps de examen.
+      </div>
+    </header>
+
+    <p id="no-results">No hay coincidencias con esa búsqueda.</p>
+
+    <section class="domain" id="overview" data-search="examen overview syllabus certificacion quantum">
+      <h2>Resumen del examen <span class="tag">Overview</span></h2>
+      <p class="lead">
+        El examen valida la capacidad de desplegar, configurar y administrar soluciones
+        Check Point Quantum Security en entornos empresariales.
+      </p>
+      <div class="grid-2">
+        <div class="card">
+          <h4>Qué evalúa</h4>
+          <ul>
+            <li>Administración con SmartConsole</li>
+            <li>Implementación de políticas de seguridad</li>
+            <li>Operaciones y monitoreo</li>
+            <li>Prevención de amenazas</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Enfoque recomendado</h4>
+          <ul>
+            <li>Teoría + práctica en lab</li>
+            <li>Entender el “por qué”, no solo clics</li>
+            <li>Verificar e instalar políticas con método</li>
+            <li>Leer logs y diagnosticar fallos</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="domain" id="arquitectura" data-search="arquitectura three-tier sms gateway smartconsole gaia cli">
+      <h2>1. Arquitectura Quantum <span class="tag">Foundation</span></h2>
+      <p class="lead">
+        Check Point usa una arquitectura de tres niveles que separa gestión, aplicación
+        de política y registro de eventos.
+      </p>
+
+      <h3>Arquitectura de tres niveles</h3>
+      <table>
+        <thead>
+          <tr><th>Componente</th><th>Rol</th><th>Ejemplos de uso</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Security Management Server (SMS)</strong></td>
+            <td>Gestión centralizada de políticas, objetos y administradores</td>
+            <td>Crear reglas, publicar cambios, instalar política</td>
+          </tr>
+          <tr>
+            <td><strong>Security Gateway</strong></td>
+            <td>Enforcement: inspecciona y permite/bloquea tráfico</td>
+            <td>Firewall, VPN, Threat Prevention, HTTPS Inspection</td>
+          </tr>
+          <tr>
+            <td><strong>SmartConsole</strong></td>
+            <td>Cliente de administración (GUI) hacia el SMS</td>
+            <td>Editar objetos, políticas, ver logs y sesiones</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Interfaces de administración</h3>
+      <ul>
+        <li><strong>SmartConsole</strong> — vista principal del administrador de seguridad.</li>
+        <li><strong>Gaia Portal</strong> — administración del SO Gaia (red, rutas, HA, licencias, etc.).</li>
+        <li><strong>CLI (Gaia / expert)</strong> — troubleshooting, scripts y operaciones avanzadas.</li>
+      </ul>
+
+      <h3>Vistas clave de SmartConsole</h3>
+      <div class="grid-2">
+        <div class="card">
+          <h4>GATEWAYS &amp; SERVERS</h4>
+          <p>Inventario de gateways, servidores de gestión y blades habilitados.</p>
+        </div>
+        <div class="card">
+          <h4>SECURITY POLICIES</h4>
+          <p>Access Control, Threat Prevention, capas, reglas y perfiles.</p>
+        </div>
+        <div class="card">
+          <h4>LOGS &amp; EVENTS</h4>
+          <p>Consulta de logs, filtros, investigación de incidentes.</p>
+        </div>
+        <div class="card">
+          <h4>MONITOR</h4>
+          <p>Estado de salud, tráfico y rendimiento (Monitoring Blade).</p>
+        </div>
+      </div>
+
+      <div class="callout tip">
+        <strong>Tip de estudio:</strong> memoriza qué vive en el SMS (política/objetos) vs qué
+        ejecuta el Gateway (enforcement). Muchas preguntas conceptuales giran en torno a eso.
+      </div>
+    </section>
+
+    <section class="domain" id="administradores" data-search="administrador permisos sesion smartconsole collaboration assume session">
+      <h2>2. Administradores y control de acceso <span class="tag">Access</span></h2>
+      <p class="lead">
+        La seguridad de la plataforma empieza por quién puede administrar y con qué privilegios.
+      </p>
+
+      <h3>Cuentas y perfiles</h3>
+      <ul>
+        <li>Crear administradores con niveles de permiso adecuados (lectura, escritura por dominio, etc.).</li>
+        <li>Usar perfiles/roles para no otorgar privilegios de más.</li>
+        <li>Separar tareas: quien define política no necesariamente administra Gaia o certificados.</li>
+      </ul>
+
+      <h3>Colaboración y sesiones</h3>
+      <ul>
+        <li>Varios administradores pueden trabajar en paralelo con sesiones propias.</li>
+        <li>Hay que <strong>monitorear sesiones activas</strong>, tomar control (<em>Take/Assume session</em>) cuando corresponda y cerrar sesión correctamente.</li>
+        <li>Los cambios se publican (Publish) antes de instalar política en gateways.</li>
+      </ul>
+
+      <div class="callout pitfall">
+        <strong>Errores frecuentes:</strong> permisos incorrectos, sesiones abandonadas abiertas,
+        y conflictos al editar la misma regla/objeto sin coordinación.
+      </div>
+    </section>
+
+    <section class="domain" id="objetos" data-search="objetos network host group service gateway servers logical physical">
+      <h2>3. Objetos y configuración <span class="tag">Objects</span></h2>
+      <p class="lead">
+        Los objetos son los bloques con los que se construyen todas las reglas.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h4>Objetos “físicos” / de plataforma</h4>
+          <ul>
+            <li>Gateways &amp; Servers</li>
+            <li>Cluster / HA</li>
+            <li>Servidores de logs / management</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Objetos lógicos</h4>
+          <ul>
+            <li>Hosts, Networks, Groups</li>
+            <li>Services / Service Groups</li>
+            <li>Time objects, Zones, Tags</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Buenas prácticas</h3>
+      <ul>
+        <li>Nombres claros y consistentes (<code>Net_Users_LAN</code>, <code>Svc_HTTPS</code>).</li>
+        <li>Preferir grupos reutilizables frente a listas largas en cada regla.</li>
+        <li>Antes de borrar o cambiar un objeto, revisar dónde se usa (impacto en reglas).</li>
+        <li>Documentar con comentarios y tags en entornos grandes.</li>
+      </ul>
+    </section>
+
+    <section class="domain" id="politicas" data-search="politica regla source destination service action track install policy verify cleanup">
+      <h2>4. Desarrollo e instalación de políticas <span class="tag">Policy</span></h2>
+      <p class="lead">
+        El corazón de CCSA: diseñar, ordenar, verificar e instalar reglas que controlan el tráfico.
+      </p>
+
+      <h3>Componentes típicos de una regla</h3>
+      <table>
+        <thead>
+          <tr><th>Campo</th><th>Significado</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Source</strong></td><td>Origen del tráfico (red, host, usuario/rol, etc.)</td></tr>
+          <tr><td><strong>Destination</strong></td><td>Destino (servidor, red, Internet, etc.)</td></tr>
+          <tr><td><strong>Service / Application</strong></td><td>Puerto/protocolo o aplicación identificada</td></tr>
+          <tr><td><strong>Action</strong></td><td>Accept, Drop, Reject, Ask, etc.</td></tr>
+          <tr><td><strong>Track / Logging</strong></td><td>None, Log, Detailed, etc.</td></tr>
+          <tr><td><strong>Install On</strong></td><td>En qué gateways se instala la regla</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Orden de evaluación</h3>
+      <ul>
+        <li>Las reglas se evalúan de <strong>arriba hacia abajo</strong>; gana la primera coincidencia.</li>
+        <li>Reglas específicas primero; genéricas después.</li>
+        <li>La regla de limpieza (<em>cleanup</em>) suele negar el resto del tráfico no permitido.</li>
+      </ul>
+
+      <h3>Ciclo Publish → Verify → Install</h3>
+      <ol>
+        <li><strong>Publish</strong> — guarda/publica cambios en el SMS.</li>
+        <li><strong>Verify</strong> — comprueba coherencia antes de instalar.</li>
+        <li><strong>Install Policy</strong> — empuja la política a los gateways seleccionados.</li>
+        <li><strong>Probar</strong> — validar con tráfico real y revisar logs.</li>
+      </ol>
+
+      <div class="callout tip">
+        <strong>Tip:</strong> si la instalación falla, revisa conectividad SMS↔Gateway, SIC,
+        espacio en disco, versión/política incompatible y mensajes del Policy Installation.
+      </div>
+      <div class="callout pitfall">
+        <strong>Errores frecuentes:</strong> regla demasiado amplia arriba, logging insuficiente
+        para diagnosticar, olvidar Install On correcto, o no publicar antes de instalar.
+      </div>
+    </section>
+
+    <section class="domain" id="capas" data-search="ordered layers inline layers capas policy layer shared">
+      <h2>5. Arquitectura de capas de política <span class="tag">Layers</span></h2>
+      <p class="lead">
+        Las capas aportan modularidad: organizan el rulebase y definen cómo se inspecciona el tráfico.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h4>Ordered Layers</h4>
+          <p>
+            Capas ordenadas: el tráfico atraviesa las capas en secuencia.
+            Útiles para separar dominios (p. ej. acceso corporativo vs. DMZ) o equipos.
+          </p>
+        </div>
+        <div class="card">
+          <h4>Inline Layers</h4>
+          <p>
+            Capas embebidas dentro de una regla: cuando la regla padre coincide,
+            se evalúa el sub-conjunto de reglas de la capa inline.
+          </p>
+        </div>
+      </div>
+
+      <h3>Por qué importan</h3>
+      <ul>
+        <li>Facilitan políticas grandes y multi-equipo (capas compartidas).</li>
+        <li>Reducen errores al aislar cambios en un ámbito controlado.</li>
+        <li>Malentender el orden de capas produce comportamientos “inesperados” del tráfico.</li>
+      </ul>
+
+      <div class="callout pitfall">
+        <strong>Atención:</strong> confundir el resultado entre capas (qué pasa si una capa
+        acepta/niega) es una fuente típica de fallos en lab y en producción.
+      </div>
+    </section>
+
+    <section class="domain" id="monitoreo" data-search="logs events log server monitoring blade queries filtros salud">
+      <h2>6. Operaciones y monitoreo <span class="tag">Ops</span></h2>
+      <p class="lead">
+        Sin visibilidad no hay administración efectiva: logs, consultas y salud del sistema.
+      </p>
+
+      <h3>Logging</h3>
+      <ul>
+        <li>Configurar infraestructura de logs (Log Server / Management).</li>
+        <li>Afinar rendimiento del Log Server (retención, índices, carga).</li>
+        <li>Usar consultas predefinidas y personalizadas en LOGS &amp; EVENTS.</li>
+      </ul>
+
+      <h3>Monitoring Blade</h3>
+      <ul>
+        <li>Estado de gateways, CPU, memoria, interfaces, tunnels, etc.</li>
+        <li>Detección temprana de degradación o caída de servicios.</li>
+      </ul>
+
+      <div class="callout tip">
+        <strong>Tip:</strong> practica filtros por origen, destino, regla, acción y blade.
+        Saber leer un log de Drop vs Accept te ahorra mucho tiempo en troubleshooting.
+      </div>
+      <div class="callout pitfall">
+        <strong>Errores frecuentes:</strong> filtros demasiado amplios/estrechos, Log Server
+        saturado, y reglas críticas sin Track=Log.
+      </div>
+    </section>
+
+    <section class="domain" id="identidad" data-search="identity awareness identity collector user access role ad ida">
+      <h2>7. Identity Awareness <span class="tag">IDA</span></h2>
+      <p class="lead">
+        Las políticas modernas no solo usan IPs: también usuarios, grupos y equipos.
+      </p>
+
+      <h3>Conceptos clave</h3>
+      <ul>
+        <li><strong>Identity Awareness</strong> — asocia tráfico con identidad (usuario/máquina).</li>
+        <li><strong>Identity Collectors / fuentes de identidad</strong> — recogen información desde AD, agentes, portales, etc.</li>
+        <li><strong>Access Roles</strong> — roles que agrupan usuarios/grupos/máquinas para usarlos en reglas.</li>
+      </ul>
+
+      <h3>Qué debes dominar</h3>
+      <ul>
+        <li>Integración con el directorio / autenticación.</li>
+        <li>Crear reglas basadas en Access Roles (no solo en redes).</li>
+        <li>Validar que la identidad se resuelve correctamente (logs de IDA).</li>
+      </ul>
+
+      <div class="callout pitfall">
+        <strong>Errores frecuentes:</strong> fuente de identidad mal configurada, rol incompleto,
+        y asumir que “el usuario está identificado” sin verificarlo en logs.
+      </div>
+    </section>
+
+    <section class="domain" id="https" data-search="https inspection ssl tls certificado ca interceptacion">
+      <h2>8. Inspección de tráfico HTTPS <span class="tag">HTTPS</span></h2>
+      <p class="lead">
+        La mayor parte del tráfico web va cifrado. Sin inspección HTTPS, App Control,
+        URL Filtering y Threat Prevention ven mucho menos.
+      </p>
+
+      <h3>Ideas centrales</h3>
+      <ul>
+        <li>El gateway actúa como intermediario TLS (inspección out-of-band / proxy según diseño).</li>
+        <li>Se necesita una <strong>CA de inspección</strong> y que los clientes confíen en ese certificado.</li>
+        <li>Hay que balancear seguridad vs. compatibilidad (apps que hacen certificate pinning).</li>
+      </ul>
+
+      <h3>Checklist operativo</h3>
+      <ul class="checklist">
+        <li>Habilitar HTTPS Inspection en el gateway / política correspondiente</li>
+        <li>Distribuir e instalar el certificado de CA en los endpoints</li>
+        <li>Definir excepciones (banca, salud, apps críticas)</li>
+        <li>Probar sitios y aplicaciones reales; revisar logs de fallo TLS</li>
+      </ul>
+
+      <div class="callout tip">
+        <strong>Tip:</strong> muchos “rompe Internet” en lab se deben a clientes que no confían
+        en la CA de inspección. Empieza siempre por el trust del certificado.
+      </div>
+    </section>
+
+    <section class="domain" id="apps-url" data-search="application control url filtering categoria aplicacion web">
+      <h2>9. Application Control y URL Filtering <span class="tag">APCL / URLF</span></h2>
+      <p class="lead">
+        Control granular del tráfico web y de aplicaciones más allá de IP y puerto.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h4>Application Control</h4>
+          <ul>
+            <li>Identifica apps (Facebook, Tor, BitTorrent…)</li>
+            <li>Permite/bloquea por aplicación o categoría de app</li>
+            <li>Depende en gran medida de inspección (a menudo HTTPS)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>URL Filtering</h4>
+          <ul>
+            <li>Clasifica sitios por categoría (malware, phishing, social…)</li>
+            <li>Políticas por categoría + excepciones de negocio</li>
+            <li>Actualización de base de categorías / reputación</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout pitfall">
+        <strong>Errores frecuentes:</strong> mala identificación de aplicación, bloqueos demasiado
+        agresivos sin excepciones, y esperar App Control sin HTTPS Inspection donde hace falta.
+      </div>
+    </section>
+
+    <section class="domain" id="amenazas" data-search="threat prevention anti-bot anti-virus ips sandblast perfil firmas autonomous">
+      <h2>10. Threat Prevention y protección avanzada <span class="tag">TP</span></h2>
+      <p class="lead">
+        Defensa en capas contra malware, bots, exploits y amenazas desconocidas.
+      </p>
+
+      <table>
+        <thead>
+          <tr><th>Componente</th><th>Función principal</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Anti-Virus</strong></td>
+            <td>Detecta malware conocido en archivos/tráfico según firmas y motores</td>
+          </tr>
+          <tr>
+            <td><strong>Anti-Bot</strong></td>
+            <td>Detecta comunicación con C&amp;C y comportamiento de bots</td>
+          </tr>
+          <tr>
+            <td><strong>IPS</strong></td>
+            <td>Protege frente a exploits y ataques a vulnerabilidades</td>
+          </tr>
+          <tr>
+            <td><strong>SandBlast / análisis avanzado</strong></td>
+            <td>Análisis de amenazas desconocidas (emulación/extracción según producto)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Perfiles de amenaza</h3>
+      <ul>
+        <li>Los perfiles definen sensibilidad (más detección ↔ más falsos positivos / impacto en rendimiento).</li>
+        <li>Autonomous Threat Prevention simplifica la postura recomendada según el entorno.</li>
+        <li>Mantener bases de firmas / intelligence actualizadas es parte del trabajo diario.</li>
+      </ul>
+
+      <div class="callout tip">
+        <strong>Tip:</strong> estudia el trade-off: perfil agresivo en DMZ/Internet vs. más
+        conservador en segmentos sensibles a falsos positivos.
+      </div>
+    </section>
+
+    <section class="domain" id="asociaciones" data-search="asociaciones si preguntan mapa mental x y sic publish install drop reject capa https ca anti-bot ips">
+      <h2>11. Si preguntan X → busca Y <span class="tag">Asociaciones</span></h2>
+      <p class="lead">
+        Atajos mentales para el examen: cuando el enunciado menciona una idea, ancla la respuesta
+        a su pareja correcta. Filtra por dominio con los botones.
+      </p>
+
+      <div class="assoc-filter" id="assoc-filter" role="group" aria-label="Filtrar asociaciones">
+        <button type="button" class="active" data-cat="all">Todas</button>
+        <button type="button" data-cat="arq">Arquitectura</button>
+        <button type="button" data-cat="admin">Admin / sesión</button>
+        <button type="button" data-cat="policy">Política</button>
+        <button type="button" data-cat="layers">Capas</button>
+        <button type="button" data-cat="ops">Logs / ops</button>
+        <button type="button" data-cat="ida">Identidad</button>
+        <button type="button" data-cat="https">HTTPS</button>
+        <button type="button" data-cat="apps">Apps / URL</button>
+        <button type="button" data-cat="tp">Threat Prevention</button>
+      </div>
+
+      <table class="assoc" id="assoc-table">
+        <thead>
+          <tr><th>Si preguntan / aparece…</th><th>Busca en la respuesta…</th></tr>
+        </thead>
+        <tbody>
+          <tr data-cat="arq"><td>Arquitectura de 3 niveles</td><td><strong>SMS</strong> (gestión) + <strong>Gateway</strong> (enforcement) + <strong>SmartConsole</strong> (cliente)</td></tr>
+          <tr data-cat="arq"><td>Dónde se crea / edita la política</td><td><strong>Security Management Server</strong> vía SmartConsole (no “en el gateway”)</td></tr>
+          <tr data-cat="arq"><td>Quién aplica Accept/Drop al tráfico</td><td><strong>Security Gateway</strong></td></tr>
+          <tr data-cat="arq"><td>Configurar IP, rutas, HA, Gaia</td><td><strong>Gaia Portal</strong> o <strong>CLI Gaia</strong></td></tr>
+          <tr data-cat="arq"><td>SIC / trust gateway–management</td><td><strong>SIC</strong> (Secure Internal Communication), estado <em>Communicating</em> / trust establecido</td></tr>
+          <tr data-cat="arq"><td>Vista GATEWAYS &amp; SERVERS</td><td>Inventario de blades, versiones, objetos de gateway</td></tr>
+          <tr data-cat="arq"><td>Vista SECURITY POLICIES</td><td>Reglas, capas, Access Control / Threat Prevention</td></tr>
+          <tr data-cat="arq"><td>Vista LOGS &amp; EVENTS</td><td>Consultas, filtros, investigación de drops/accepts</td></tr>
+
+          <tr data-cat="admin"><td>Varios admins trabajando a la vez</td><td><strong>Sesiones</strong>, Publish, posible <em>Take/Assume session</em></td></tr>
+          <tr data-cat="admin"><td>Cambios no visibles para otros / no instalables</td><td>Falta <strong>Publish</strong></td></tr>
+          <tr data-cat="admin"><td>Permisos / quién puede editar qué</td><td><strong>Perfiles / Permission Profiles</strong> del administrador</td></tr>
+          <tr data-cat="admin"><td>Sesión abandonada / bloqueo de objeto</td><td>Cerrar sesión o <strong>tomar control</strong> de la sesión activa</td></tr>
+
+          <tr data-cat="policy"><td>Orden de las reglas</td><td><strong>Primera coincidencia gana</strong> (arriba → abajo)</td></tr>
+          <tr data-cat="policy"><td>Tráfico no matchea ninguna regla útil</td><td>Regla de <strong>cleanup / implicit cleanup</strong> (suele Drop)</td></tr>
+          <tr data-cat="policy"><td>Campos de una regla de Access Control</td><td><strong>Source, Destination, Service/App, Action, Track, Install On</strong></td></tr>
+          <tr data-cat="policy"><td>Drop vs Reject</td><td><strong>Drop</strong> = silencio; <strong>Reject</strong> = notifica al origen (RST/ICMP)</td></tr>
+          <tr data-cat="policy"><td>Ver si la política es coherente antes de instalar</td><td><strong>Verify Policy</strong></td></tr>
+          <tr data-cat="policy"><td>Empujar política a firewalls</td><td><strong>Install Policy</strong> en gateways seleccionados</td></tr>
+          <tr data-cat="policy"><td>Falló Install Policy</td><td>SIC, conectividad SMS↔GW, disco, versión, mensajes de instalación</td></tr>
+          <tr data-cat="policy"><td>Objeto host / network / service</td><td>Bloques reutilizables; revisar <strong>dónde se usa</strong> antes de borrar</td></tr>
+          <tr data-cat="policy"><td>Regla demasiado permisiva arriba</td><td>Orden incorrecto: <strong>específico primero</strong>, genérico después</td></tr>
+          <tr data-cat="policy"><td>No veo por qué se bloqueó el tráfico</td><td>Falta <strong>Track = Log</strong> o filtrar mal en Logs</td></tr>
+
+          <tr data-cat="layers"><td>Ordered Layers</td><td>Capas en <strong>secuencia</strong>; el tráfico atraviesa el orden definido</td></tr>
+          <tr data-cat="layers"><td>Inline Layer</td><td>Sub-reglas dentro de una regla padre cuando ésta coincide</td></tr>
+          <tr data-cat="layers"><td>Shared layer / capa compartida</td><td>Misma capa reutilizada en varios policy packages / equipos</td></tr>
+          <tr data-cat="layers"><td>Comportamiento “raro” tras aceptar en una capa</td><td>Revisar <strong>qué hace la siguiente capa</strong> y el modelo Accept/Drop entre capas</td></tr>
+
+          <tr data-cat="ops"><td>Investigar un incidente / drop</td><td><strong>LOGS &amp; EVENTS</strong> + filtro por IP/regla/acción/blade</td></tr>
+          <tr data-cat="ops"><td>Salud CPU / interfaces / tunnels</td><td><strong>Monitoring Blade</strong> / vista Monitor</td></tr>
+          <tr data-cat="ops"><td>Log Server lento o lleno</td><td>Retención, índice, carga, afinado del Log Server</td></tr>
+
+          <tr data-cat="ida"><td>Reglas por usuario o grupo AD (no solo IP)</td><td><strong>Identity Awareness</strong> + <strong>Access Roles</strong></td></tr>
+          <tr data-cat="ida"><td>Cómo llega la identidad al gateway</td><td><strong>Identity Collector</strong> / fuentes (AD, agente, captive portal, etc.)</td></tr>
+          <tr data-cat="ida"><td>Usuario “debería” matchear y no matchea</td><td>Validar identidad en logs IDA; fuente/rol mal configurados</td></tr>
+
+          <tr data-cat="https"><td>App Control / AV no ve el contenido web cifrado</td><td>Hace falta <strong>HTTPS Inspection</strong></td></tr>
+          <tr data-cat="https"><td>Errores de certificado en el navegador tras inspeccionar</td><td>Cliente <strong>no confía en la CA</strong> de inspección</td></tr>
+          <tr data-cat="https"><td>Apps bancarias / pinning fallan</td><td><strong>Excepciones</strong> de HTTPS Inspection</td></tr>
+          <tr data-cat="https"><td>Infraestructura de confianza TLS</td><td>CA de inspección + distribución del certificado a endpoints</td></tr>
+
+          <tr data-cat="apps"><td>Bloquear Facebook / Tor / categoría de app</td><td><strong>Application Control</strong></td></tr>
+          <tr data-cat="apps"><td>Bloquear phishing / categorías de sitios</td><td><strong>URL Filtering</strong></td></tr>
+          <tr data-cat="apps"><td>App mal identificada / falso positivo</td><td>Excepción, actualización de firmas de app, o inspección incompleta</td></tr>
+          <tr data-cat="apps"><td>Puerto 443 pero quiero controlar la app</td><td>No basta el service TCP/443 → App Control (+ HTTPS Inspection)</td></tr>
+
+          <tr data-cat="tp"><td>Malware conocido en archivos</td><td><strong>Anti-Virus</strong></td></tr>
+          <tr data-cat="tp"><td>Bot / C&amp;C / callback malicioso</td><td><strong>Anti-Bot</strong></td></tr>
+          <tr data-cat="tp"><td>Exploit / vulnerabilidad / firma de ataque</td><td><strong>IPS</strong></td></tr>
+          <tr data-cat="tp"><td>Amenaza desconocida / zero-day / sandbox</td><td><strong>SandBlast</strong> / emulación / extracción</td></tr>
+          <tr data-cat="tp"><td>Sensibilidad vs falsos positivos</td><td><strong>Threat Prevention Profile</strong> (más agresivo ↔ más FP / CPU)</td></tr>
+          <tr data-cat="tp"><td>Postura recomendada automática</td><td><strong>Autonomous Threat Prevention</strong></td></tr>
+          <tr data-cat="tp"><td>Detecciones desactualizadas</td><td>Actualizar <strong>firmas / intelligence</strong></td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout tip">
+        <strong>Cómo usar esto en el examen:</strong> subraya en el enunciado la “palabra ancla”
+        (SIC, Publish, Inline, Anti-Bot, CA…). Luego descarta opciones que hablen de otro
+        componente (p. ej. si hablan de enforcement, no elijas SMS).
+      </div>
+    </section>
+
+    <section class="domain" id="flashcards" data-search="flashcards tarjetas quiz practicar memoria">
+      <h2>12. Flashcards <span class="tag">Práctica</span></h2>
+      <p class="lead">
+        Haz clic en la tarjeta (o pulsa Espacio) para voltear. Usa Anterior / Siguiente para recorrer el mazo.
+      </p>
+
+      <div class="flash-toolbar">
+        <button type="button" class="primary" id="flash-flip">Voltear</button>
+        <button type="button" id="flash-prev">Anterior</button>
+        <button type="button" id="flash-next">Siguiente</button>
+        <button type="button" id="flash-shuffle">Barajar</button>
+        <span class="meta" id="flash-meta">1 / 1</span>
+      </div>
+
+      <div class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="Voltear flashcard">
+        <div class="flashcard-inner">
+          <div class="flash-face front">
+            <div class="label">Pregunta</div>
+            <div class="q" id="flash-q"></div>
+            <div class="hint">Clic o Espacio para ver la respuesta</div>
+          </div>
+          <div class="flash-face back">
+            <div class="label">Respuesta ancla</div>
+            <div class="a" id="flash-a"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout tip">
+        <strong>Meta de estudio:</strong> si volteas y tu respuesta mental no coincide con el ancla,
+        vuelve a la fila correspondiente en “Si preguntan X → Y” y repite la tarjeta al final del mazo.
+      </div>
+    </section>
+
+    <section class="domain" id="prep" data-search="preparacion lab practica checklist estudio">
+      <h2>13. Estrategia de preparación <span class="tag">Lab</span></h2>
+      <p class="lead">
+        El examen premia criterio operativo: saber hacer y saber por qué.
+      </p>
+
+      <h3>Prioriza práctica de laboratorio</h3>
+      <ul class="checklist">
+        <li>Crear/modificar objetos y reglas; Publish + Install</li>
+        <li>Gestionar administradores, permisos y sesiones</li>
+        <li>Probar Accept/Drop y leer el log resultante</li>
+        <li>Configurar Identity Awareness básico y un Access Role</li>
+        <li>Activar HTTPS Inspection con CA de confianza en un cliente de prueba</li>
+        <li>Crear reglas de App Control / URL Filtering con excepciones</li>
+        <li>Aplicar un Threat Prevention profile y observar eventos</li>
+        <li>Simular un fallo de instalación de política y recuperarte</li>
+      </ul>
+
+      <h3>Método de repaso rápido</h3>
+      <ol>
+        <li>Lee un dominio (10–15 min).</li>
+        <li>Haz 1–2 tareas en lab relacionadas.</li>
+        <li>Anota 3 “errores típicos” de ese dominio.</li>
+        <li>Al día siguiente, explica el dominio en voz alta sin mirar notas.</li>
+      </ol>
+    </section>
+
+    <footer>
+      Guía de estudio CCSA R82 (156-215.82) · material de repaso de temario ·
+      abierta en el navegador; usa la búsqueda del menú lateral para filtrar secciones.
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const search = document.getElementById("search");
+      const sections = Array.from(document.querySelectorAll("section.domain"));
+      const noResults = document.getElementById("no-results");
+      const tocLinks = Array.from(document.querySelectorAll(".toc a"));
+
+      function normalize(s) {
+        return (s || "")
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "");
+      }
+
+      function filter() {
+        const q = normalize(search.value.trim());
+        let visible = 0;
+        sections.forEach((sec) => {
+          const hay = normalize(
+            sec.textContent + " " + (sec.getAttribute("data-search") || "")
+          );
+          const show = !q || hay.includes(q);
+          sec.classList.toggle("hidden", !show);
+          if (show) visible += 1;
+        });
+        noResults.style.display = visible === 0 ? "block" : "none";
+      }
+
+      search.addEventListener("input", filter);
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const id = entry.target.id;
+            tocLinks.forEach((a) => {
+              a.classList.toggle("active", a.getAttribute("href") === "#" + id);
+            });
+          });
+        },
+        { rootMargin: "-20% 0px -65% 0px", threshold: 0 }
+      );
+      sections.forEach((s) => observer.observe(s));
+
+      /* Association category filter */
+      const assocBtns = document.querySelectorAll("#assoc-filter button");
+      const assocRows = document.querySelectorAll("#assoc-table tbody tr");
+      assocBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          assocBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const cat = btn.getAttribute("data-cat");
+          assocRows.forEach((row) => {
+            const show = cat === "all" || row.getAttribute("data-cat") === cat;
+            row.classList.toggle("hidden", !show);
+          });
+        });
+      });
+
+      /* Flashcards */
+      const deck = [
+        { q: "¿Qué tres piezas forman la arquitectura Check Point de tres niveles?", a: "Security Management Server + Security Gateway + SmartConsole." },
+        { q: "¿Dónde se definen las políticas y objetos?", a: "En el SMS (vía SmartConsole). El Gateway solo las aplica (enforcement)." },
+        { q: "Cambiaste reglas pero otro admin no las ve. ¿Qué falta?", a: "Publish de la sesión." },
+        { q: "¿En qué orden se evalúan las reglas de Access Control?", a: "De arriba hacia abajo; gana la primera coincidencia." },
+        { q: "Drop vs Reject: ¿cuál notifica al origen?", a: "Reject notifica (RST/ICMP). Drop descarta en silencio." },
+        { q: "¿Qué es una Inline Layer?", a: "Un sub-conjunto de reglas que se evalúa cuando coincide la regla padre." },
+        { q: "¿Para qué sirve Verify Policy?", a: "Comprobar coherencia de la política antes de Install Policy." },
+        { q: "Install Policy falla. ¿Qué miras primero?", a: "SIC/trust, conectividad SMS↔Gateway, espacio/versión y el log de instalación." },
+        { q: "Quieres reglas por usuario de Active Directory. ¿Qué activas?", a: "Identity Awareness + Access Roles (con fuente de identidad)." },
+        { q: "App Control no ve tráfico HTTPS. ¿Qué falta a menudo?", a: "HTTPS Inspection (y confianza en la CA de inspección)." },
+        { q: "El navegador muestra error de certificado tras habilitar inspección. ¿Causa típica?", a: "El endpoint no confía en la CA de HTTPS Inspection." },
+        { q: "¿Anti-Bot vs Anti-Virus vs IPS?", a: "Anti-Bot → C&C/bots; Anti-Virus → malware conocido; IPS → exploits/vulnerabilidades." },
+        { q: "¿Qué controla la sensibilidad de Threat Prevention?", a: "El Threat Prevention Profile (más agresivo = más detección y más FP/CPU)." },
+        { q: "¿Gaia Portal para qué?", a: "Administrar el SO Gaia: red, rutas, HA, licencias, etc. (no el rulebase de Access Control)." },
+        { q: "¿Dónde investigas un Drop inesperado?", a: "LOGS & EVENTS: filtrar por origen/destino/regla/acción/blade." },
+        { q: "¿URL Filtering vs Application Control?", a: "URLF → categorías de sitios; App Control → aplicaciones identificadas (p. ej. Facebook, Tor)." },
+        { q: "Varios admins y un objeto bloqueado. ¿Herramienta clave?", a: "Gestión de sesiones: ver sesión activa y Take/Assume si procede." },
+        { q: "¿Qué implica Autonomous Threat Prevention?", a: "Postura/perfiles recomendados automatizados para simplificar la defensa en capas." },
+        { q: "Tráfico permitido en una capa pero bloqueado igual. ¿Qué revisas?", a: "El orden/resultado de las demás Ordered Layers y el modelo Accept/Drop entre capas." },
+        { q: "SIC: ¿entre qué componentes?", a: "Trust seguro entre Management y Gateway (y componentes que se comunican internamente)." }
+      ];
+
+      let order = deck.map((_, i) => i);
+      let idx = 0;
+      const card = document.getElementById("flashcard");
+      const qEl = document.getElementById("flash-q");
+      const aEl = document.getElementById("flash-a");
+      const meta = document.getElementById("flash-meta");
+
+      function show(i) {
+        idx = (i + order.length) % order.length;
+        const item = deck[order[idx]];
+        card.classList.remove("flipped");
+        qEl.textContent = item.q;
+        aEl.textContent = item.a;
+        meta.textContent = idx + 1 + " / " + order.length;
+      }
+
+      function flip() { card.classList.toggle("flipped"); }
+
+      function shuffle() {
+        for (let i = order.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const t = order[i];
+          order[i] = order[j];
+          order[j] = t;
+        }
+        show(0);
+      }
+
+      document.getElementById("flash-flip").addEventListener("click", flip);
+      document.getElementById("flash-next").addEventListener("click", () => show(idx + 1));
+      document.getElementById("flash-prev").addEventListener("click", () => show(idx - 1));
+      document.getElementById("flash-shuffle").addEventListener("click", shuffle);
+      card.addEventListener("click", flip);
+      card.addEventListener("keydown", (e) => {
+        if (e.code === "Space" || e.code === "Enter") {
+          e.preventDefault();
+          flip();
+        } else if (e.code === "ArrowRight") {
+          show(idx + 1);
+        } else if (e.code === "ArrowLeft") {
+          show(idx - 1);
+        }
+      });
+
+      show(0);
+    })();
+  </script>
+</body>
+</html>
